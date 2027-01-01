@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+    <title>jwMDreader</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="vendor/markdown-it.js"></script>
+    <script defer src="vendor/turndown.js"></script>
+    <script defer src="vendor/turndown-plugin-gfm.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="app-name"><span aria-hidden="true">md</span> jwMDreader</div>
+      <div class="file-actions">
+        <button id="open" type="button" title="Open a Markdown file (Ctrl+O)">Open file</button>
+        <button id="save" class="primary" type="button" title="Save the current Markdown file (Ctrl+S)">Save</button>
+        <input id="file-input" type="file" accept=".md,.markdown,.mdown,.mkd,.txt,text/markdown,text/plain" hidden>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="editor" aria-label="Markdown editor">
+        <div class="editor-header">
+          <div class="document">
+            <span id="filename" class="filename">welcome.md</span>
+            <span id="status" class="status" role="status"></span>
+          </div>
+          <div class="view-switch" role="group" aria-label="Editor view">
+            <button id="text-view" type="button" aria-pressed="true" aria-controls="source">Text</button>
+            <button id="markdown-view" type="button" aria-pressed="false" aria-controls="preview">Markdown</button>
+          </div>
+        </div>
+
+        <textarea id="source" aria-label="Markdown source" spellcheck="false" autocapitalize="off" wrap="soft"></textarea>
+
+        <div id="rendered-view" class="rendered-view" hidden>
+          <div id="format-bar" class="format-bar" role="group" aria-label="Markdown formatting">
+            <button type="button" data-command="bold" aria-label="Bold" title="Bold (Ctrl+B)"><strong>B</strong></button>
+            <button type="button" data-command="italic" aria-label="Italic" title="Italic (Ctrl+I)"><em>I</em></button>
+            <button type="button" data-command="insertUnorderedList">Bulleted list</button>
+            <button type="button" data-command="insertOrderedList">Numbered list</button>
+          </div>
+          <div id="preview" class="preview" role="textbox" aria-label="Editable Markdown preview" aria-multiline="true" contenteditable="true"></div>
+        </div>
+      </section>
+      <div id="view-hint" class="view-hint">Edit the source or drop a Markdown file to open it.</div>
+    </main>
+  </body>
+</html>
